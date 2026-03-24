@@ -1,0 +1,246 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>{{ service.title|default:"Service Details" }} - FolioOne Portfolio</title>
+  <meta name="description" content="{{ service.meta_description }}">
+  <meta name="keywords" content="{{ service.meta_keywords }}">
+
+  <link href="{% static 'assets/img/favicon.png' %}" rel="icon">
+  <link href="{% static 'assets/img/apple-touch-icon.png' %}" rel="apple-touch-icon">
+
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Raleway:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+
+  <link href="{% static 'assets/vendor/bootstrap/css/bootstrap.min.css' %}" rel="stylesheet">
+  <link href="{% static 'assets/vendor/bootstrap-icons/bootstrap-icons.css' %}" rel="stylesheet">
+  <link href="{% static 'assets/vendor/aos/aos.css' %}" rel="stylesheet">
+  <link href="{% static 'assets/vendor/swiper/swiper-bundle.min.css' %}" rel="stylesheet">
+  <link href="{% static 'assets/vendor/glightbox/css/glightbox.min.css' %}" rel="stylesheet">
+
+  <link href="{% static 'assets/css/main.css' %}" rel="stylesheet">
+</head>
+
+<body class="service-details-page">
+
+  <header id="header" class="header d-flex align-items-center light-background sticky-top">
+    <div class="container position-relative d-flex align-items-center justify-content-between">
+
+      <nav id="navmenu" class="navmenu">
+        <ul>
+          <li><a href="{% url 'index' %}" class="active">Home</a></li>
+          <li><a href="{% url 'about' %}">About</a></li>
+          <li><a href="{% url 'resume' %}">Resume</a></li>
+          <li><a href="{% url 'services' %}">Services</a></li>
+          <li><a href="{% url 'portfolio' %}">Portfolio</a></li>
+          <li><a href="{% url 'contact' %}">Contact</a></li>
+          <li class="dropdown">
+            <a href="#"><span>Dropdown</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
+            <ul>
+              <li><a href="#">Dropdown 1</a></li>
+              <li class="dropdown">
+                <a href="#"><span>Deep Dropdown</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
+                <ul>
+                  <li><a href="#">Deep Dropdown 1</a></li>
+                  <li><a href="#">Deep Dropdown 2</a></li>
+                  <li><a href="#">Deep Dropdown 3</a></li>
+                  <li><a href="#">Deep Dropdown 4</a></li>
+                  <li><a href="#">Deep Dropdown 5</a></li>
+                </ul>
+              </li>
+              <li><a href="#">Dropdown 2</a></li>
+              <li><a href="#">Dropdown 3</a></li>
+              <li><a href="#">Dropdown 4</a></li>
+            </ul>
+          </li>
+
+          <li><a href="{% url 'contact' %}">Contact</a></li>
+        </ul>
+        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+      </nav>
+
+      <div class="header-social-links">
+        <a href="{{ settings.twitter_url }}" class="twitter"><i class="bi bi-twitter-x"></i></a>
+        <a href="{{ settings.facebook_url }}" class="facebook"><i class="bi bi-facebook"></i></a>
+        <a href="{{ settings.instagram_url }}" class="instagram"><i class="bi bi-instagram"></i></a>
+        <a href="{{ settings.linkedin_url }}" class="linkedin"><i class="bi bi-linkedin"></i></a>
+      </div>
+
+    </div>
+  </header>
+
+  <main class="main">
+
+    <section id="service-details" class="service-details section">
+
+      <div class="container section-title" data-aos="fade-up">
+        <h2>{{ service.name }}</h2>
+        <p>{{ service.tagline }}</p>
+      </div><div class="container" data-aos="fade-up" data-aos-delay="100">
+
+        <div class="row">
+
+          <div class="col-lg-7">
+
+            <div class="service-hero" data-aos="fade-up" data-aos-delay="100">
+              <div class="service-meta">
+                <span class="service-category">{{ service.category }}</span>
+                <span class="reading-time">{{ service.read_time }} min read</span>
+              </div>
+              <h1>{{ service.headline }}</h1>
+              <p class="service-description">{{ service.intro_text }}</p>
+            </div>
+
+            <div class="service-visual" data-aos="zoom-in" data-aos-delay="200">
+              <img src="{% if service.image %}{{ service.image.url }}{% else %}{% static 'assets/img/services/services-7.webp' %}{% endif %}" alt="{{ service.name }}" class="img-fluid">
+            </div>
+
+            <div class="service-narrative" data-aos="fade-up" data-aos-delay="300">
+              <h3>{{ service.narrative_title }}</h3>
+              {{ service.detailed_description|safe }}
+
+              <div class="benefits-grid" data-aos="fade-up" data-aos-delay="400">
+                {% for benefit in service.benefits.all %}
+                <div class="benefit-card">
+                  <div class="benefit-icon">
+                    <i class="bi {{ benefit.icon_class }}"></i>
+                  </div>
+                  <h4>{{ benefit.title }}</h4>
+                  <p>{{ benefit.description }}</p>
+                </div>
+                {% endfor %}
+              </div>
+
+            </div>
+
+            <div class="timeline-section" data-aos="fade-up" data-aos-delay="500">
+              <h3>Implementation Journey</h3>
+              <div class="timeline">
+                {% for step in service.timeline_steps.all %}
+                <div class="timeline-item">
+                  <div class="timeline-marker">
+                    <span>{{ forloop.counter }}</span>
+                  </div>
+                  <div class="timeline-content">
+                    <h4>{{ step.title }}</h4>
+                    <p>{{ step.description }}</p>
+                    <small>{{ step.timeframe }}</small>
+                  </div>
+                </div>
+                {% endfor %}
+              </div>
+            </div>
+
+          </div><div class="col-lg-5">
+            <div class="service-sidebar" data-aos="fade-up" data-aos-delay="200">
+
+              <div class="overview-card">
+                <div class="overview-header">
+                  <h4>Service Overview</h4>
+                </div>
+                <div class="overview-stats">
+                  <div class="stat-item">
+                    <div class="stat-number">{{ service.duration_weeks }}</div>
+                    <div class="stat-label">Weeks Duration</div>
+                  </div>
+                  <div class="stat-item">
+                    <div class="stat-number">{{ service.efficiency_percentage }}%</div>
+                    <div class="stat-label">Efficiency Gain</div>
+                  </div>
+                  <div class="stat-item">
+                    <div class="stat-number">{{ service.support_hours }}</div>
+                    <div class="stat-label">Support Access</div>
+                  </div>
+                </div>
+
+                <div class="overview-details">
+                  <div class="detail-row">
+                    <span class="detail-label">Investment Range</span>
+                    <span class="detail-value">{{ service.price_range }}</span>
+                  </div>
+                  <div class="detail-row">
+                    <span class="detail-label">Team Composition</span>
+                    <span class="detail-value">{{ service.team_size }}</span>
+                  </div>
+                  <div class="detail-row">
+                    <span class="detail-label">Industries Served</span>
+                    <span class="detail-value">{{ service.target_industries }}</span>
+                  </div>
+                </div>
+              </div>
+
+              {% if service.testimonial %}
+              <div class="success-story">
+                <div class="story-quote">
+                  <p>"{{ service.testimonial.quote }}"</p>
+                </div>
+                <div class="story-author">
+                  <img src="{{ service.testimonial.client_image.url }}" alt="{{ service.testimonial.client_name }}" class="author-avatar">
+                  <div class="author-details">
+                    <h5>{{ service.testimonial.client_name }}</h5>
+                    <span>{{ service.testimonial.client_role }}</span>
+                    <small>{{ service.testimonial.client_company }}</small>
+                  </div>
+                </div>
+              </div>
+              {% endif %}
+
+              <div class="consultation-form">
+                <div class="form-header">
+                  <h4>Schedule Consultation</h4>
+                </div>
+
+                <form action="{% url 'consultation_submit' %}" method="post" class="php-email-form">
+                  {% csrf_token %}
+                  <div class="form-group">
+                    <input type="text" name="name" class="form-input" placeholder="Full Name" required="">
+                  </div>
+
+                  <div class="form-group">
+                    <input type="email" name="email" class="form-input" placeholder="Email Address" required="">
+                  </div>
+
+                  <div class="form-group">
+                    <input type="tel" name="phone" class="form-input" placeholder="Phone Number">
+                  </div>
+
+                  <input type="hidden" name="service_name" value="{{ service.name }}">
+
+                  <div class="form-group">
+                    <textarea name="message" class="form-input" rows="4" placeholder="Tell us about your current challenges..." required=""></textarea>
+                  </div>
+
+                  <button type="submit" class="btn-consultation">
+                    <span>Book Free Consultation</span>
+                    <i class="bi bi-arrow-right"></i>
+                  </button>
+                </form>
+              </div>
+
+            </div>
+          </div></div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer id="footer" class="footer">
+    <div class="container">
+      <div class="copyright text-center ">
+        <p>© {% now "Y" %} <span>Copyright</span> <strong class="px-1 sitename">FolioOne</strong> <span>All Rights Reserved</span></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="{% static 'assets/vendor/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+  <script src="{% static 'assets/vendor/aos/aos.js' %}"></script>
+  <script src="{% static 'assets/vendor/glightbox/js/glightbox.min.js' %}"></script>
+  <script src="{% static 'assets/js/main.js' %}"></script>
+
+</body>
+</html>
